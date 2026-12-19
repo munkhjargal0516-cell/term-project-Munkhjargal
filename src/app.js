@@ -1,170 +1,110 @@
-const KEY = "pulseboard_v3";
-const BUDGET_KEY = "pulseboard_budget_v3";
-const SEED = [
-  { id: 1, title: "Cloud DB Hosting", category: "Cost", priority: 5, cost: 45, notes: "PostgreSQL 16 managed instance", fav: true, done: false },
-  { id: 2, title: "Sample Workspace A", category: "Feature", priority: 4, cost: 0, notes: "Core layout & filters", fav: true, done: true },
-  { id: 3, title: "Option Preset B", category: "Option", priority: 3, cost: 19, notes: "Optional export add-on", fav: false, done: false },
-  { id: 4, title: "Check Rollback Flow", category: "Bug", priority: 5, cost: 0, notes: "Verify undo & DB rollback", fav: false, done: false }
+const STATIONS = [
+  { name: "Konkuk Univ.", lines: ["Line 2", "Line 7"], note: "Dorm / Kul House hub", kmFromBase: 0 },
+  { name: "Gangnam", lines: ["Line 2"], note: "Major south transfer hub", kmFromBase: 9 },
+  { name: "Hongik Univ.", lines: ["Line 2"], note: "West nightlife & AREX link", kmFromBase: 16 },
+  { name: "Seoul Station", lines: ["Line 1", "Line 4"], note: "Rail & airport transfer", kmFromBase: 12 },
+  { name: "Myeongdong", lines: ["Line 4"], note: "Central shopping district", kmFromBase: 10 },
+  { name: "Jamsil", lines: ["Line 2", "Line 8"], note: "Lotte World & park hub", kmFromBase: 4 }
 ];
 
-let items = JSON.parse(localStorage.getItem(KEY) || "null") || structuredClone(SEED);
-let budget = Number(localStorage.getItem(BUDGET_KEY) || 500);
-let undoStack = [];
-document.getElementById("budgetInput").value = budget;
+const MODE_FARES = {
+  subway:    { label: "Subway", adult: 1550, youth: 900,  child: 550 },
+  bus_blue:  { label: "Blue/Green Bus", adult: 1500, youth: 900, child: 550 },
+  bus_town:  { label: "Town Bus", adult: 1200, youth: 600, child: 400 },
+  bus_red:   { label: "Red Express Bus", adult: 3000, youth: 1700, child: 1500 },
+  bus_night: { label: "Night N-Bus", adult: 2500, youth: 1600, child: 1400 },
+  taxi:      { label: "Taxi (base)", adult: 4800, youth: 4800, child: 4800 }
+};
 
-function commit(pushUndo = true) {
-  if (pushUndo) undoStack.push(JSON.stringify(items));
-  localStorage.setItem(KEY, JSON.stringify(items));
-  document.getElementById("undoBtn").disabled = undoStack.length === 0;
-  render();
-}
+const KEY = "seoul_transit_trips_v1";
+let trips = JSON.parse(localStorage.getItem(KEY) || "[]");
 
-function esc(s) {
-  return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-}
-
-function renderBudget(totalCost) {
-  const pct = budget > 0 ? Math.min(100, (totalCost / budget) * 100) : 0;
-  const fill = document.getElementById("meterFill");
-  fill.style.width = pct + "%";
-  fill.style.background = totalCost > budget ? "var(--bad)" : pct > 80 ? "var(--warn)" : "var(--ok)";
-  const diff = budget - totalCost;
-  document.getElementById("budgetText").textContent =
-    diff >= 0 ? `$${diff.toFixed(2)} remaining (${pct.toFixed(0)}%)` : `$${Math.abs(diff).toFixed(2)} OVER budget`;
+function calcFare(origin, dest, rider, mode, transfer) {
+  const o = STATIONS.find(s => s.name === origin) || STATIONS[0];
+  const d = STATIONS.find(s => s.name === dest) || STATIONS[1];
+  const distKm = Math.max(2, Math.abs(d.kmFromBase - o.kmFromBase) + 4);
+  const mf = MODE_FARES[mode] || MODE_FARES.subway;
+  let fare = mf[rider] ?? mf.adult;
+  if (mode === "subway" && distKm > 10) {
+    fare += Math.ceil((distKm - 10) / 5) * 100;
+  }
+  if (mode === "taxi") {
+    fare += Math.max(0, Math.round((distKm - 1.6) * 700));
+  }
+  if (transfer && mode !== "taxi") fare = Math.max(0, fare - 150);
+  return { fare, distKm };
 }
 
 function renderStats() {
-  const totalCost = items.reduce((s, i) => s + Number(i.cost || 0), 0);
-  const openCount = items.filter(i => !i.done).length;
-  const favs = items.filter(i => i.fav).length;
-  const high = items.filter(i => i.priority >= 4).length;
+  const totalKrw = trips.reduce((s, t) => s + t.fare, 0);
+  const climateSavings = Math.max(0, totalKrw - 62000);
   document.getElementById("stats").innerHTML = `
-    <div class="stat"><b>$${totalCost.toFixed(2)}</b><span>Total Cost</span></div>
-    <div class="stat"><b>${openCount} / ${items.length}</b><span>Open Items</span></div>
-    <div class="stat"><b>${high}</b><span>High / Urgent (P4–P5)</span></div>
-    <div class="stat"><b>${favs}</b><span>Favorites</span></div>
+    <div class="stat"><b>₩${totalKrw.toLocaleString()}</b><span>Logged Spend</span></div>
+    <div class="stat"><b>${trips.length}</b><span>Trips</span></div>
+    <div class="stat"><b>₩62,000</b><span>Climate Card (30d, no bike)</span></div>
+    <div class="stat"><b>${totalKrw >= 62000 ? "Pass Worth It" : "Card Cheaper"}</b><span>${totalKrw >= 62000 ? "Over by ₩" + climateSavings.toLocaleString() : "Under ₩62k"}</span></div>
   `;
-  renderBudget(totalCost);
 }
 
-function render() {
-  renderStats();
+function renderStations() {
   const q = document.getElementById("q").value.trim().toLowerCase();
-  const cat = document.getElementById("catFilter").value;
-  const status = document.getElementById("statusFilter").value;
-  const sort = document.getElementById("sortBy").value;
-  const favOnly = document.getElementById("favOnly").checked;
-
-  let list = items.filter(i =>
-    (!favOnly || i.fav) &&
-    (cat === "ALL" || i.category === cat) &&
-    (status === "ALL" || (status === "DONE" ? i.done : !i.done)) &&
-    (!q || i.title.toLowerCase().includes(q) || (i.notes || "").toLowerCase().includes(q))
+  const line = document.getElementById("lineFilter").value;
+  const list = STATIONS.filter(s =>
+    (line === "ALL" || s.lines.includes(line)) &&
+    (!q || s.name.toLowerCase().includes(q) || s.note.toLowerCase().includes(q))
   );
-
-  if (sort === "prio_desc") list.sort((a, b) => b.priority - a.priority || b.cost - a.cost);
-  if (sort === "cost_desc") list.sort((a, b) => b.cost - a.cost);
-  if (sort === "prio_asc") list.sort((a, b) => a.priority - b.priority);
-  if (sort === "title_asc") list.sort((a, b) => a.title.localeCompare(b.title));
-
-  document.getElementById("grid").innerHTML = list.length ? list.map(i => `
-    <article class="card ${i.done ? "done" : ""}">
-      <div class="card-top">
-        <strong>${esc(i.title)}</strong>
-        <div class="meta">
-          <span class="cost-tag">$${Number(i.cost || 0).toFixed(2)}</span>
-          <span class="tag">${i.category} · P${i.priority}</span>
-        </div>
-      </div>
-      <p class="notes">${esc(i.notes || "No notes")}</p>
-      <div class="actions">
-        <button class="btn ghost" onclick="toggleDone(${i.id})">${i.done ? "Reopen" : "Done"}</button>
-        <button class="btn ghost" onclick="editItem(${i.id})">Edit</button>
-        <button class="btn ghost" onclick="toggleFav(${i.id})">${i.fav ? "★" : "☆"}</button>
-        <button class="btn ghost" onclick="delItem(${i.id})">Delete</button>
-      </div>
-    </article>
-  `).join("") : `<p class="sub">No matching items.</p>`;
+  document.getElementById("stationsGrid").innerHTML = list.map(s => {
+    const est = calcFare("Konkuk Univ.", s.name, "adult", "subway", false);
+    return `<article class="card"><strong>${s.name}</strong><div class="sub">${s.note}</div><span class="pill">${s.lines.join(" · ")} · Est ₩${est.fare.toLocaleString()}</span></article>`;
+  }).join("");
 }
 
-window.toggleDone = id => { items = items.map(i => i.id === id ? { ...i, done: !i.done } : i); commit(); };
-window.toggleFav = id => { items = items.map(i => i.id === id ? { ...i, fav: !i.fav } : i); commit(); };
-window.delItem = id => { items = items.filter(i => i.id !== id); commit(); };
-window.editItem = id => {
-  const cur = items.find(i => i.id === id);
-  if (!cur) return;
-  const title = prompt("Title:", cur.title);
-  if (title === null || !title.trim()) return;
-  const costRaw = prompt("Cost ($):", cur.cost);
-  const cost = Math.max(0, Number(costRaw ?? cur.cost) || 0);
-  const notes = prompt("Notes:", cur.notes || "") ?? cur.notes;
-  items = items.map(i => i.id === id ? { ...i, title: title.trim(), cost, notes } : i);
-  commit();
+function renderTrips() {
+  document.getElementById("tripsList").innerHTML = trips.length ? trips.map((t, idx) => `
+    <div class="trip-row">
+      <span><b>${t.origin} → ${t.dest}</b> · ${t.modeLabel} (${t.rider}, ~${t.distKm} km)</span>
+      <span><b>₩${t.fare.toLocaleString()}</b> <button class="btn ghost" onclick="delTrip(${idx})">✕</button></span>
+    </div>
+  `).join("") : `<div class="sub">No trips logged yet. Use the calculator above.</div>`;
+}
+
+window.delTrip = idx => {
+  trips.splice(idx, 1);
+  localStorage.setItem(KEY, JSON.stringify(trips));
+  render();
 };
 
-document.getElementById("budgetInput").addEventListener("input", e => {
-  budget = Math.max(0, Number(e.target.value) || 0);
-  localStorage.setItem(BUDGET_KEY, String(budget));
+document.getElementById("addTripBtn").addEventListener("click", () => {
+  const origin = document.getElementById("origin").value;
+  const dest = document.getElementById("dest").value;
+  const rider = document.getElementById("rider").value;
+  const mode = document.getElementById("mode").value;
+  const transfer = document.getElementById("transfer").checked;
+  const { fare, distKm } = calcFare(origin, dest, rider, mode, transfer);
+  trips.unshift({ origin, dest, rider, mode, modeLabel: MODE_FARES[mode].label, distKm, fare });
+  localStorage.setItem(KEY, JSON.stringify(trips));
   render();
 });
 
-document.getElementById("form").addEventListener("submit", e => {
-  e.preventDefault();
-  const title = document.getElementById("title").value.trim();
-  if (!title) return;
-  items.unshift({
-    id: Date.now(),
-    title,
-    category: document.getElementById("cat").value,
-    priority: Number(document.getElementById("prio").value),
-    cost: Math.max(0, Number(document.getElementById("cost").value) || 0),
-    notes: document.getElementById("notes").value.trim(),
-    fav: false,
-    done: false
-  });
-  e.target.reset();
-  document.getElementById("cost").value = "0";
-  commit();
-});
-
-document.getElementById("undoBtn").addEventListener("click", () => {
-  if (!undoStack.length) return;
-  items = JSON.parse(undoStack.pop());
-  commit(false);
-});
-
-function downloadFile(name, content, type) {
-  const blob = new Blob([content], { type });
+function download(name, text, mime) {
+  const b = new Blob([text], { type: mime });
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
+  a.href = URL.createObjectURL(b);
   a.download = name;
   a.click();
 }
 
-document.getElementById("exportJsonBtn").addEventListener("click", () =>
-  downloadFile("pulseboard-export.json", JSON.stringify(items, null, 2), "application/json")
-);
-
+document.getElementById("exportJsonBtn").addEventListener("click", () => download("seoul-trips.json", JSON.stringify(trips, null, 2), "application/json"));
 document.getElementById("exportCsvBtn").addEventListener("click", () => {
-  const hdr = "id,title,category,priority,cost,done,fav,notes";
-  const rows = items.map(i => [
-    i.id, `"${String(i.title).replace(/"/g,'""')}"`, i.category, i.priority, i.cost, i.done, i.fav, `"${String(i.notes||"").replace(/"/g,'""')}"`
-  ].join(","));
-  downloadFile("pulseboard-export.csv", [hdr, ...rows].join("\n"), "text/csv");
+  const rows = ["origin,dest,rider,mode,distKm,fare", ...trips.map(t => `${t.origin},${t.dest},${t.rider},${t.mode},${t.distKm},${t.fare}`)];
+  download("seoul-trips.csv", rows.join("\n"), "text/csv");
 });
-
-document.getElementById("resetBtn").addEventListener("click", () => {
-  items = structuredClone(SEED);
-  commit();
-});
-
+document.getElementById("clearBtn").addEventListener("click", () => { trips = []; localStorage.setItem(KEY, "[]"); render(); });
 document.getElementById("themeBtn").addEventListener("click", () => {
-  const root = document.documentElement;
-  root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+  const r = document.documentElement;
+  r.dataset.theme = r.dataset.theme === "light" ? "dark" : "light";
 });
+["q", "lineFilter"].forEach(id => document.getElementById(id).addEventListener("input", renderStations));
 
-["q", "catFilter", "statusFilter", "sortBy", "favOnly"].forEach(id =>
-  document.getElementById(id).addEventListener("input", render)
-);
-
+function render() { renderStats(); renderStations(); renderTrips(); }
 render();

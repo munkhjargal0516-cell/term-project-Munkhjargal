@@ -3,83 +3,81 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PulseBoard — Project & Cost Hub</title>
+  <title>Seoul Transit & Fare Planner</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div class="wrap">
     <header class="head">
       <div>
-        <h1>PulseBoard</h1>
-        <p class="sub">Interactive workspace · costs, budgets, status, undo, export</p>
+        <h1>Seoul Transit & Fare Planner</h1>
+        <p class="sub">Stations, lines, transfers, 2026 base fares & trip cost tracker</p>
       </div>
       <div class="row">
         <button id="themeBtn" class="btn ghost">Light / Dark</button>
-        <button id="undoBtn" class="btn ghost" disabled>Undo</button>
         <button id="exportJsonBtn" class="btn">Export JSON</button>
         <button id="exportCsvBtn" class="btn">Export CSV</button>
-        <button id="resetBtn" class="btn ghost">Reset</button>
+        <button id="clearBtn" class="btn ghost">Clear Trips</button>
       </div>
     </header>
 
     <section class="stats" id="stats"></section>
 
-    <section class="panel budget-bar">
-      <label class="budget-lbl">Monthly Budget ($):
-        <input id="budgetInput" type="number" min="0" step="10" value="500" />
-      </label>
-      <div class="meter-wrap">
-        <div id="meterFill" class="meter-fill"></div>
+    <section class="panel calc">
+      <div class="calc-grid">
+        <select id="origin">
+          <option value="Konkuk Univ.">From: Konkuk Univ. (L2/L7)</option>
+          <option value="Gangnam">From: Gangnam (L2)</option>
+          <option value="Hongik Univ.">From: Hongik Univ. (L2)</option>
+          <option value="Seoul Station">From: Seoul Station (L1/L4)</option>
+          <option value="Myeongdong">From: Myeongdong (L4)</option>
+          <option value="Jamsil">From: Jamsil (L2/L8)</option>
+        </select>
+        <select id="dest">
+          <option value="Gangnam">To: Gangnam (L2)</option>
+          <option value="Konkuk Univ.">To: Konkuk Univ. (L2/L7)</option>
+          <option value="Hongik Univ.">To: Hongik Univ. (L2)</option>
+          <option value="Seoul Station">To: Seoul Station (L1/L4)</option>
+          <option value="Myeongdong">To: Myeongdong (L4)</option>
+          <option value="Jamsil">To: Jamsil (L2/L8)</option>
+        </select>
+        <select id="rider">
+          <option value="adult">Adult (Card)</option>
+          <option value="youth">Youth (Card)</option>
+          <option value="child">Child (Card)</option>
+        </select>
+        <select id="mode">
+          <option value="subway">Subway (₩1,550 base)</option>
+          <option value="bus_blue">Blue/Green Bus (₩1,500)</option>
+          <option value="bus_town">Town Bus (₩1,200)</option>
+          <option value="bus_red">Red Express Bus (₩3,000)</option>
+          <option value="bus_night">Night N-Bus (₩2,500)</option>
+          <option value="taxi">Standard Taxi (₩4,800 base)</option>
+        </select>
+        <label class="chk"><input id="transfer" type="checkbox" checked /> Free transfer</label>
+        <button id="addTripBtn" class="btn primary">+ Log Trip</button>
       </div>
-      <span id="budgetText" class="sub"></span>
     </section>
 
     <section class="panel filters">
-      <input id="q" type="search" placeholder="Search title or notes..." />
-      <select id="catFilter">
-        <option value="ALL">All categories</option>
-        <option value="Feature">Feature</option>
-        <option value="Option">Option</option>
-        <option value="Cost">Cost</option>
-        <option value="Bug">Bug</option>
-        <option value="General">General</option>
+      <input id="q" type="search" placeholder="Filter stations or routes..." />
+      <select id="lineFilter">
+        <option value="ALL">All lines</option>
+        <option value="Line 2">Line 2</option>
+        <option value="Line 4">Line 4</option>
+        <option value="Line 7">Line 7</option>
       </select>
-      <select id="statusFilter">
-        <option value="ALL">All statuses</option>
-        <option value="OPEN">Open</option>
-        <option value="DONE">Done</option>
-      </select>
-      <select id="sortBy">
-        <option value="prio_desc">Priority: High → Low</option>
-        <option value="cost_desc">Cost: High → Low</option>
-        <option value="prio_asc">Priority: Low → High</option>
-        <option value="title_asc">Title: A → Z</option>
-      </select>
-      <label class="chk"><input id="favOnly" type="checkbox" /> Favorites only</label>
     </section>
 
-    <form id="form" class="panel form-grid">
-      <input id="title" placeholder="Task / option / cost title" required />
-      <select id="cat">
-        <option value="Feature">Feature</option>
-        <option value="Option">Option</option>
-        <option value="Cost">Cost</option>
-        <option value="Bug">Bug</option>
-        <option value="General">General</option>
-      </select>
-      <select id="prio">
-        <option value="5">P5 · Urgent</option>
-        <option value="4">P4 · High</option>
-        <option value="3" selected>P3 · Medium</option>
-        <option value="2">P2 · Low</option>
-        <option value="1">P1 · Trivial</option>
-      </select>
-      <input id="cost" type="number" min="0" step="0.01" placeholder="Cost ($)" value="0" />
-      <input id="notes" placeholder="Notes (optional)" />
-      <button class="btn primary" type="submit">Add</button>
-    </form>
+    <section class="panel">
+      <h2 class="sec-title">Stations & Reference Fares</h2>
+      <div id="stationsGrid" class="grid"></div>
+    </section>
 
-    <main id="grid" class="grid"></main>
+    <section class="panel">
+      <h2 class="sec-title">Logged Trips</h2>
+      <div id="tripsList" class="trips"></div>
+    </section>
   </div>
   <script src="./app.js"></script>
 </body>
