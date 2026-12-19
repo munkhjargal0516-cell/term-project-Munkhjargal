@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-elder="off">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,6 +14,8 @@
         <p class="sub">24 stations · shortest-path & transfer router · 2026 fares · pass break-even · SQL/CSV/JSON</p>
       </div>
       <div class="row">
+        <button id="elderBtn" class="btn primary" aria-pressed="false">Elder Mode: OFF</button>
+        <button id="speakBtn" class="btn ghost">Read Route Aloud</button>
         <button id="themeBtn" class="btn ghost">Light / Dark</button>
         <button id="undoBtn" class="btn ghost" disabled>Undo</button>
         <button id="seedPresetBtn" class="btn ghost">Load Week Sample</button>
@@ -24,9 +26,23 @@
       </div>
     </header>
 
+    <section class="panel elder-banner" id="elderBanner" hidden>
+      <div class="elder-steps">
+        <div class="step"><b>1. Start</b><span>Pick where you are</span></div>
+        <div class="step"><b>2. Destination</b><span>Pick where you want to go</span></div>
+        <div class="step"><b>3. Tap Log</b><span>Save trip & hear fare</span></div>
+      </div>
+      <div class="row">
+        <button id="textUpBtn" class="btn">A+ Bigger Text</button>
+        <button id="textResetBtn" class="btn ghost">Normal Text</button>
+        <button id="quickKonkukGangnamBtn" class="btn">Konkuk → Gangnam</button>
+        <button id="quickSeoulBtn" class="btn">Konkuk → Seoul Stn</button>
+      </div>
+    </section>
+
     <section class="stats" id="stats"></section>
 
-    <section class="panel pass-grid">
+    <section class="panel pass-grid advanced-only">
       <div>
         <div class="lbl">30-Day Climate Card (₩62k / ₩65k bike)</div>
         <div class="meter"><div id="climateBar" class="fill"></div></div>
@@ -51,14 +67,14 @@
     <section class="panel">
       <h2 class="sec-title">Route & Fare Builder</h2>
       <div class="builder-grid">
-        <select id="origin"></select>
-        <select id="dest"></select>
-        <select id="rider">
+        <select id="origin" aria-label="Starting station"></select>
+        <select id="dest" aria-label="Destination station"></select>
+        <select id="rider" aria-label="Rider type">
           <option value="adult">Adult (Card)</option>
           <option value="youth">Youth (Card)</option>
           <option value="child">Child (Card)</option>
         </select>
-        <select id="mode">
+        <select id="mode" aria-label="Transport mode">
           <option value="subway">Subway (₩1,550 base)</option>
           <option value="bus_blue">Blue/Green Bus (₩1,500)</option>
           <option value="bus_town">Town Bus (₩1,200)</option>
@@ -66,16 +82,16 @@
           <option value="bus_night">Night N-Bus (₩2,500)</option>
           <option value="taxi">Taxi (₩4,800 base)</option>
         </select>
-        <select id="timeBand">
+        <select id="timeBand" class="advanced-only" aria-label="Time of day">
           <option value="normal">Daytime</option>
           <option value="late_22">Late 22:00–23:00 (+20% taxi)</option>
           <option value="late_23">Late 23:00–02:00 (+40% taxi)</option>
         </select>
         <label class="chk"><input id="roundTrip" type="checkbox" /> Round-trip (×2)</label>
-        <label class="chk"><input id="transfer" type="checkbox" checked /> Transfer credit</label>
+        <label class="chk advanced-only"><input id="transfer" type="checkbox" checked /> Transfer credit</label>
         <button id="addTripBtn" class="btn primary">+ Log Route</button>
       </div>
-      <div id="routePreview" class="preview"></div>
+      <div id="routePreview" class="preview" role="status" aria-live="polite"></div>
     </section>
 
     <section class="panel filters">
@@ -95,7 +111,7 @@
         <option value="AREX">AREX</option>
         <option value="Gyeongui-Jungang">Gyeongui-Jungang</option>
       </select>
-      <select id="zoneFilter">
+      <select id="zoneFilter" class="advanced-only">
         <option value="ALL">All zones</option>
         <option value="East / Campus">East / Campus</option>
         <option value="Gangnam / South">Gangnam / South</option>
@@ -108,7 +124,7 @@
     <section class="panel">
       <div class="sec-head">
         <h2 class="sec-title">Network Stations (<span id="stationCount">0</span>)</h2>
-        <span class="sub">Click "Set Origin" or "Set Dest" to plan from any node</span>
+        <span class="sub">Tap "Set Start" or "Set End" to plan from any station</span>
       </div>
       <div id="stationsGrid" class="grid"></div>
     </section>
@@ -116,12 +132,12 @@
     <section class="panel">
       <div class="sec-head">
         <h2 class="sec-title">Logged Trips & Cost Ledger</h2>
-        <input id="tripSearch" type="search" placeholder="Filter logged trips..." />
+        <input id="tripSearch" class="advanced-only" type="search" placeholder="Filter logged trips..." />
       </div>
       <div id="tripsList" class="trips"></div>
     </section>
 
-    <section class="panel">
+    <section class="panel advanced-only">
       <h2 class="sec-title">PostgreSQL Export Preview</h2>
       <pre id="sqlPreview" class="sql-box"></pre>
     </section>

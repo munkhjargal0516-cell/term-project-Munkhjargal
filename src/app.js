@@ -1,28 +1,28 @@
 const STATIONS = [
-  { id:"konkuk", name:"Konkuk Univ.", zone:"East / Campus", lines:["Line 2","Line 7"], x:10, y:5, note:"Kul House dorm hub" },
-  { id:"wangsimni", name:"Wangsimni", zone:"East / Campus", lines:["Line 2","Line 5","Gyeongui-Jungang"], x:7, y:5, note:"Major east rail transfer" },
-  { id:"jamsil", name:"Jamsil", zone:"Gangnam / South", lines:["Line 2","Line 8"], x:12, y:2, note:"Lotte Tower & Seokchon" },
-  { id:"gangnam", name:"Gangnam", zone:"Gangnam / South", lines:["Line 2","Shinbundang"], x:9, y:-3, note:"Tech & business core" },
-  { id:"sinsa", name:"Sinsa", zone:"Gangnam / South", lines:["Line 3","Shinbundang"], x:7, y:-1, note:"Garosu-gil corridor" },
-  { id:"express_bus", name:"Express Bus Terminal", zone:"Gangnam / South", lines:["Line 3","Line 7","Line 9"], x:6, y:-2, note:"Intercity & Line 9 express" },
-  { id:"yeouido", name:"Yeouido", zone:"West / Hongdae", lines:["Line 5","Line 9"], x:1, y:-1, note:"Financial district & IFC" },
-  { id:"hongdae", name:"Hongik Univ.", zone:"West / Hongdae", lines:["Line 2","AREX","Gyeongui-Jungang"], x:0, y:3, note:"Indie hub & airport rail" },
-  { id:"hapjeong", name:"Hapjeong", zone:"West / Hongdae", lines:["Line 2","Line 6"], x:-1, y:2, note:"Mangwon & river access" },
-  { id:"sinchon", name:"Sinchon", zone:"West / Hongdae", lines:["Line 2"], x:1, y:3, note:"University strip" },
-  { id:"seoul_st", name:"Seoul Station", zone:"Central / CBD", lines:["Line 1","Line 4","AREX"], x:3, y:1, note:"KTX & airport rail hub" },
-  { id:"city_hall", name:"City Hall", zone:"Central / CBD", lines:["Line 1","Line 2"], x:3, y:2, note:"Core civic transfer" },
-  { id:"myeongdong", name:"Myeongdong", zone:"Central / CBD", lines:["Line 4"], x:4, y:1, note:"Retail & Namsan access" },
-  { id:"dongdaemun", name:"Dongdaemun DDP", zone:"Central / CBD", lines:["Line 2","Line 4","Line 5"], x:5, y:3, note:"Design plaza & night market" },
-  { id:"jongno3", name:"Jongno 3-ga", zone:"Central / CBD", lines:["Line 1","Line 3","Line 5"], x:4, y:3, note:"Historic grid" },
-  { id:"itaewon", name:"Itaewon", zone:"Central / CBD", lines:["Line 6"], x:4, y:-1, note:"International dining hill" },
-  { id:"kondae_n", name:"Gunja", zone:"East / Campus", lines:["Line 5","Line 7"], x:10, y:6, note:"North of Konkuk" },
-  { id:"cheongnyangni", name:"Cheongnyangni", zone:"East / Campus", lines:["Line 1","Gyeongui-Jungang"], x:9, y:8, note:"Northeast rail terminal" },
-  { id:"samsung", name:"Samseong", zone:"Gangnam / South", lines:["Line 2"], x:11, y:0, note:"COEX & convention center" },
-  { id:"sadang", name:"Sadang", zone:"Gangnam / South", lines:["Line 2","Line 4"], x:6, y:-6, note:"South bottleneck transfer" },
-  { id:"noryangjin", name:"Noryangjin", zone:"West / Hongdae", lines:["Line 1","Line 9"], x:2, y:-3, note:"Market & express stop" },
-  { id:"gimpo_apt", name:"Gimpo Airport", zone:"Airport / Transit", lines:["Line 5","Line 9","AREX"], x:-9, y:4, note:"Domestic & regional hub" },
-  { id:"incheon_t1", name:"Incheon Airport T1", zone:"Airport / Transit", lines:["AREX"], x:-24, y:4, note:"International terminal" },
-  { id:"seongsu", name:"Seongsu", zone:"East / Campus", lines:["Line 2"], x:9, y:3, note:"Pop-ups & cafes" }
+  { id:"konkuk", name:"Konkuk Univ.", zone:"East / Campus", lines:["Line 2","Line 7"], note:"Kul House dorm hub" },
+  { id:"wangsimni", name:"Wangsimni", zone:"East / Campus", lines:["Line 2","Line 5","Gyeongui-Jungang"], note:"Major east rail transfer" },
+  { id:"jamsil", name:"Jamsil", zone:"Gangnam / South", lines:["Line 2","Line 8"], note:"Lotte Tower & Seokchon" },
+  { id:"gangnam", name:"Gangnam", zone:"Gangnam / South", lines:["Line 2","Shinbundang"], note:"Tech & business core" },
+  { id:"sinsa", name:"Sinsa", zone:"Gangnam / South", lines:["Line 3","Shinbundang"], note:"Garosu-gil corridor" },
+  { id:"express_bus", name:"Express Bus Terminal", zone:"Gangnam / South", lines:["Line 3","Line 7","Line 9"], note:"Intercity & Line 9 express" },
+  { id:"yeouido", name:"Yeouido", zone:"West / Hongdae", lines:["Line 5","Line 9"], note:"Financial district & IFC" },
+  { id:"hongdae", name:"Hongik Univ.", zone:"West / Hongdae", lines:["Line 2","AREX","Gyeongui-Jungang"], note:"Indie hub & airport rail" },
+  { id:"hapjeong", name:"Hapjeong", zone:"West / Hongdae", lines:["Line 2","Line 6"], note:"Mangwon & river access" },
+  { id:"sinchon", name:"Sinchon", zone:"West / Hongdae", lines:["Line 2"], note:"University strip" },
+  { id:"seoul_st", name:"Seoul Station", zone:"Central / CBD", lines:["Line 1","Line 4","AREX"], note:"KTX & airport rail hub" },
+  { id:"city_hall", name:"City Hall", zone:"Central / CBD", lines:["Line 1","Line 2"], note:"Core civic transfer" },
+  { id:"myeongdong", name:"Myeongdong", zone:"Central / CBD", lines:["Line 4"], note:"Retail & Namsan access" },
+  { id:"dongdaemun", name:"Dongdaemun DDP", zone:"Central / CBD", lines:["Line 2","Line 4","Line 5"], note:"Design plaza & night market" },
+  { id:"jongno3", name:"Jongno 3-ga", zone:"Central / CBD", lines:["Line 1","Line 3","Line 5"], note:"Historic grid" },
+  { id:"itaewon", name:"Itaewon", zone:"Central / CBD", lines:["Line 6"], note:"International dining hill" },
+  { id:"kondae_n", name:"Gunja", zone:"East / Campus", lines:["Line 5","Line 7"], note:"North of Konkuk" },
+  { id:"cheongnyangni", name:"Cheongnyangni", zone:"East / Campus", lines:["Line 1","Gyeongui-Jungang"], note:"Northeast rail terminal" },
+  { id:"samsung", name:"Samseong", zone:"Gangnam / South", lines:["Line 2"], note:"COEX & convention center" },
+  { id:"sadang", name:"Sadang", zone:"Gangnam / South", lines:["Line 2","Line 4"], note:"South bottleneck transfer" },
+  { id:"noryangjin", name:"Noryangjin", zone:"West / Hongdae", lines:["Line 1","Line 9"], note:"Market & express stop" },
+  { id:"gimpo_apt", name:"Gimpo Airport", zone:"Airport / Transit", lines:["Line 5","Line 9","AREX"], note:"Domestic & regional hub" },
+  { id:"incheon_t1", name:"Incheon Airport T1", zone:"Airport / Transit", lines:["AREX"], note:"International terminal" },
+  { id:"seongsu", name:"Seongsu", zone:"East / Campus", lines:["Line 2"], note:"Pop-ups & cafes" }
 ];
 
 const EDGES = [
@@ -53,6 +53,8 @@ const SEED_TRIPS = [
 
 let trips = JSON.parse(localStorage.getItem(KEY) || "null") || structuredClone(SEED_TRIPS);
 let undoStack = [];
+let fontScale = Number(localStorage.getItem("elder_scale") || 1);
+document.documentElement.style.setProperty("--scale", String(fontScale));
 
 function shortestPath(originName, destName) {
   const o = STATIONS.find(s => s.name === originName)?.id || "konkuk";
@@ -124,7 +126,7 @@ function populateSelects() {
   oSel.value = prevO; dSel.value = prevD;
 }
 
-function renderPreview() {
+function currentRouteSummary() {
   const origin = document.getElementById("origin").value;
   const dest = document.getElementById("dest").value;
   const rider = document.getElementById("rider").value;
@@ -133,8 +135,15 @@ function renderPreview() {
   const roundTrip = document.getElementById("roundTrip").checked;
   const transfer = document.getElementById("transfer").checked;
   const r = calcTrip(origin, dest, rider, mode, timeBand, roundTrip, transfer);
-  document.getElementById("routePreview").innerHTML =
-    `<b>Path (${r.hops} hops · ~${r.km} km · ${r.transfers} transfer${r.transfers===1?"":"s"}):</b> ${r.names.join(" → ")} · <b>Est. ₩${r.fare.toLocaleString()}</b>${roundTrip ? ` (₩${r.oneWay.toLocaleString()} each way)` : ""}`;
+  return { origin, dest, mode, roundTrip, r };
+}
+
+function renderPreview() {
+  const { origin, dest, mode, roundTrip, r } = currentRouteSummary();
+  const isElder = document.documentElement.dataset.elder === "on";
+  document.getElementById("routePreview").innerHTML = isElder
+    ? `<b>${origin} → ${dest}</b> · <b>₩${r.fare.toLocaleString()}</b> (${MODES[mode].label}, ${r.transfers} transfer${r.transfers===1?"":"s"})<br><span class="sub">Stops: ${r.names.join(" → ")}</span>`
+    : `<b>Path (${r.hops} hops · ~${r.km} km · ${r.transfers} transfer${r.transfers===1?"":"s"}):</b> ${r.names.join(" → ")} · <b>Est. ₩${r.fare.toLocaleString()}</b>${roundTrip ? ` (₩${r.oneWay.toLocaleString()} each way)` : ""}`;
 }
 
 function renderStats() {
@@ -150,8 +159,8 @@ function renderStats() {
     <div class="stat"><b>₩${total.toLocaleString()}</b><span>Logged Spend</span></div>
     <div class="stat"><b>${trips.length}</b><span>Routes Logged</span></div>
     <div class="stat"><b>${kmTotal} km</b><span>Distance Covered</span></div>
-    <div class="stat"><b>₩${avg.toLocaleString()}</b><span>Avg Fare / Entry</span></div>
-    <div class="stat"><b>₩${kpassNet.toLocaleString()}</b><span>Est. K-Pass Net / Mo</span></div>
+    <div class="stat advanced-only"><b>₩${avg.toLocaleString()}</b><span>Avg Fare / Entry</span></div>
+    <div class="stat advanced-only"><b>₩${kpassNet.toLocaleString()}</b><span>Est. K-Pass Net / Mo</span></div>
   `;
 
   const pct = Math.min(100, (total / 62000) * 100);
@@ -177,12 +186,12 @@ function renderStations() {
   document.getElementById("stationsGrid").innerHTML = list.map(s => {
     const est = calcTrip(origin, s.name, "adult", "subway", "normal", false, true);
     return `<article class="card">
-      <div><strong>${s.name}</strong> <span class="sub">· ${s.zone}</span></div>
+      <div><strong>${s.name}</strong> <span class="sub advanced-only">· ${s.zone}</span></div>
       <div class="sub">${s.note}</div>
-      <div><span class="pill">${s.lines.join(" · ")}</span> <span class="pill">From ${origin.split(" ")[0]}: ₩${est.fare.toLocaleString()}</span></div>
+      <div><span class="pill">${s.lines.join(" · ")}</span> <span class="pill">₩${est.fare.toLocaleString()}</span></div>
       <div class="card-actions">
-        <button class="btn ghost" onclick="setOrigin('${s.name}')">Set Origin</button>
-        <button class="btn ghost" onclick="setDest('${s.name}')">Set Dest</button>
+        <button class="btn ghost" onclick="setOrigin('${s.name}')">Set Start</button>
+        <button class="btn ghost" onclick="setDest('${s.name}')">Set End</button>
       </div>
     </article>`;
   }).join("");
@@ -195,11 +204,11 @@ function renderTrips() {
     <div class="trip-row">
       <div>
         <b>${t.origin} → ${t.dest}</b>
-        <span class="sub">· ${MODES[t.mode]?.label || t.mode} · ${t.rider}${t.roundTrip ? " · RT" : ""}${t.timeBand !== "normal" ? " · " + t.timeBand : ""} · ~${t.km}km</span>
+        <span class="sub">· ${MODES[t.mode]?.label || t.mode}${t.roundTrip ? " · Round-trip" : ""}</span>
       </div>
       <div class="row">
         <b>₩${Number(t.fare).toLocaleString()}</b>
-        <button class="btn ghost" onclick="editFare(${t.id})">Edit ₩</button>
+        <button class="btn ghost advanced-only" onclick="editFare(${t.id})">Edit ₩</button>
         <button class="btn ghost" onclick="delTrip(${t.id})">✕</button>
       </div>
     </div>
@@ -211,6 +220,16 @@ function renderSql() {
     `INSERT INTO trips (origin, destination, rider_type, mode, round_trip, km, fare_krw) VALUES ('${t.origin.replace(/'/g,"''")}', '${t.dest.replace(/'/g,"''")}', '${t.rider}', '${t.mode}', ${Boolean(t.roundTrip)}, ${Number(t.km||0)}, ${Number(t.fare||0)});`
   );
   document.getElementById("sqlPreview").textContent = lines.join("\n") || "-- No trips to export";
+}
+
+function speakCurrentRoute() {
+  if (!("speechSynthesis" in window)) return;
+  const { origin, dest, mode, r } = currentRouteSummary();
+  const msg = new SpeechSynthesisUtterance(
+    `From ${origin} to ${dest} by ${MODES[mode].label}. Estimated fare ${r.fare} won, with ${r.transfers} transfers.`
+  );
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(msg);
 }
 
 window.setOrigin = name => { document.getElementById("origin").value = name; renderPreview(); renderStations(); };
@@ -226,17 +245,52 @@ window.editFare = id => {
   commit();
 };
 
+document.getElementById("elderBtn").addEventListener("click", () => {
+  const root = document.documentElement;
+  const next = root.dataset.elder === "on" ? "off" : "on";
+  root.dataset.elder = next;
+  if (next === "on" && fontScale < 1.35) {
+    fontScale = 1.35;
+    root.style.setProperty("--scale", String(fontScale));
+    localStorage.setItem("elder_scale", String(fontScale));
+  }
+  const btn = document.getElementById("elderBtn");
+  btn.textContent = next === "on" ? "Elder Mode: ON" : "Elder Mode: OFF";
+  btn.setAttribute("aria-pressed", String(next === "on"));
+  document.getElementById("elderBanner").hidden = next !== "on";
+  renderAll();
+});
+
+document.getElementById("textUpBtn").addEventListener("click", () => {
+  fontScale = Math.min(1.75, Number((fontScale + 0.15).toFixed(2)));
+  document.documentElement.style.setProperty("--scale", String(fontScale));
+  localStorage.setItem("elder_scale", String(fontScale));
+});
+document.getElementById("textResetBtn").addEventListener("click", () => {
+  fontScale = 1.2;
+  document.documentElement.style.setProperty("--scale", String(fontScale));
+  localStorage.setItem("elder_scale", String(fontScale));
+});
+document.getElementById("quickKonkukGangnamBtn").addEventListener("click", () => {
+  document.getElementById("origin").value = "Konkuk Univ.";
+  document.getElementById("dest").value = "Gangnam";
+  renderAll(); speakCurrentRoute();
+});
+document.getElementById("quickSeoulBtn").addEventListener("click", () => {
+  document.getElementById("origin").value = "Konkuk Univ.";
+  document.getElementById("dest").value = "Seoul Station";
+  renderAll(); speakCurrentRoute();
+});
+document.getElementById("speakBtn").addEventListener("click", speakCurrentRoute);
+
 document.getElementById("addTripBtn").addEventListener("click", () => {
-  const origin = document.getElementById("origin").value;
-  const dest = document.getElementById("dest").value;
+  const { origin, dest, mode, roundTrip, r } = currentRouteSummary();
   const rider = document.getElementById("rider").value;
-  const mode = document.getElementById("mode").value;
   const timeBand = document.getElementById("timeBand").value;
-  const roundTrip = document.getElementById("roundTrip").checked;
   const transfer = document.getElementById("transfer").checked;
-  const r = calcTrip(origin, dest, rider, mode, timeBand, roundTrip, transfer);
   trips.unshift({ id: Date.now(), origin, dest, rider, mode, timeBand, roundTrip, transfer, hops: r.hops, km: r.km, fare: r.fare });
   commit();
+  if (document.documentElement.dataset.elder === "on") speakCurrentRoute();
 });
 
 document.getElementById("undoBtn").addEventListener("click", () => {
