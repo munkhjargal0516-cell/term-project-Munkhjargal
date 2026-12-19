@@ -1,11 +1,61 @@
 <!doctype html>
-<html>
-<head><meta charset="utf-8"><title>PulseBoard</title><link rel="stylesheet" href="./styles.css"></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseBoard — Project Hub</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
 <body>
-  <h1>PulseBoard</h1>
-  <input id="q" placeholder="Search...">
-  <button id="add">Add Sample</button>
-  <ul id="list"></ul>
+  <div class="wrap">
+    <header class="head">
+      <div>
+        <h1>PulseBoard</h1>
+        <p class="sub">Interactive workspace · filters, priorities, undo, export</p>
+      </div>
+      <div class="row">
+        <button id="undoBtn" class="btn ghost" disabled>Undo</button>
+        <button id="exportBtn" class="btn">Export JSON</button>
+        <button id="resetBtn" class="btn ghost">Reset</button>
+      </div>
+    </header>
+    <section class="stats" id="stats"></section>
+    <section class="panel filters">
+      <input id="q" type="search" placeholder="Search title or notes..." />
+      <select id="catFilter">
+        <option value="ALL">All categories</option>
+        <option value="Feature">Feature</option>
+        <option value="Option">Option</option>
+        <option value="Bug">Bug</option>
+        <option value="General">General</option>
+      </select>
+      <select id="sortBy">
+        <option value="prio_desc">Priority: High → Low</option>
+        <option value="prio_asc">Priority: Low → High</option>
+        <option value="title_asc">Title: A → Z</option>
+      </select>
+      <label class="chk"><input id="favOnly" type="checkbox" /> Favorites only</label>
+    </section>
+    <form id="form" class="panel form-grid">
+      <input id="title" placeholder="Task / option title" required />
+      <select id="cat">
+        <option value="Feature">Feature</option>
+        <option value="Option">Option</option>
+        <option value="Bug">Bug</option>
+        <option value="General">General</option>
+      </select>
+      <select id="prio">
+        <option value="5">P5 · Urgent</option>
+        <option value="4">P4 · High</option>
+        <option value="3" selected>P3 · Medium</option>
+        <option value="2">P2 · Low</option>
+        <option value="1">P1 · Trivial</option>
+      </select>
+      <input id="notes" placeholder="Notes (optional)" />
+      <button class="btn primary" type="submit">Add</button>
+    </form>
+    <main id="grid" class="grid"></main>
+  </div>
   <script src="./app.js"></script>
 </body>
 </html>
