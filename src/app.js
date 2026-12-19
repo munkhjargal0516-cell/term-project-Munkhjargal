@@ -1,28 +1,28 @@
 const STATIONS = [
-  { id:"konkuk", name:"Konkuk Univ.", zone:"East / Campus", lines:["Line 2","Line 7"], note:"Kul House dorm hub" },
-  { id:"wangsimni", name:"Wangsimni", zone:"East / Campus", lines:["Line 2","Line 5","Gyeongui-Jungang"], note:"Major east rail transfer" },
-  { id:"jamsil", name:"Jamsil", zone:"Gangnam / South", lines:["Line 2","Line 8"], note:"Lotte Tower & Seokchon" },
-  { id:"gangnam", name:"Gangnam", zone:"Gangnam / South", lines:["Line 2","Shinbundang"], note:"Tech & business core" },
-  { id:"sinsa", name:"Sinsa", zone:"Gangnam / South", lines:["Line 3","Shinbundang"], note:"Garosu-gil corridor" },
-  { id:"express_bus", name:"Express Bus Terminal", zone:"Gangnam / South", lines:["Line 3","Line 7","Line 9"], note:"Intercity & Line 9 express" },
-  { id:"yeouido", name:"Yeouido", zone:"West / Hongdae", lines:["Line 5","Line 9"], note:"Financial district & IFC" },
-  { id:"hongdae", name:"Hongik Univ.", zone:"West / Hongdae", lines:["Line 2","AREX","Gyeongui-Jungang"], note:"Indie hub & airport rail" },
-  { id:"hapjeong", name:"Hapjeong", zone:"West / Hongdae", lines:["Line 2","Line 6"], note:"Mangwon & river access" },
-  { id:"sinchon", name:"Sinchon", zone:"West / Hongdae", lines:["Line 2"], note:"University strip" },
-  { id:"seoul_st", name:"Seoul Station", zone:"Central / CBD", lines:["Line 1","Line 4","AREX"], note:"KTX & airport rail hub" },
-  { id:"city_hall", name:"City Hall", zone:"Central / CBD", lines:["Line 1","Line 2"], note:"Core civic transfer" },
-  { id:"myeongdong", name:"Myeongdong", zone:"Central / CBD", lines:["Line 4"], note:"Retail & Namsan access" },
-  { id:"dongdaemun", name:"Dongdaemun DDP", zone:"Central / CBD", lines:["Line 2","Line 4","Line 5"], note:"Design plaza & night market" },
-  { id:"jongno3", name:"Jongno 3-ga", zone:"Central / CBD", lines:["Line 1","Line 3","Line 5"], note:"Historic grid" },
-  { id:"itaewon", name:"Itaewon", zone:"Central / CBD", lines:["Line 6"], note:"International dining hill" },
-  { id:"kondae_n", name:"Gunja", zone:"East / Campus", lines:["Line 5","Line 7"], note:"North of Konkuk" },
-  { id:"cheongnyangni", name:"Cheongnyangni", zone:"East / Campus", lines:["Line 1","Gyeongui-Jungang"], note:"Northeast rail terminal" },
-  { id:"samsung", name:"Samseong", zone:"Gangnam / South", lines:["Line 2"], note:"COEX & convention center" },
-  { id:"sadang", name:"Sadang", zone:"Gangnam / South", lines:["Line 2","Line 4"], note:"South bottleneck transfer" },
-  { id:"noryangjin", name:"Noryangjin", zone:"West / Hongdae", lines:["Line 1","Line 9"], note:"Market & express stop" },
-  { id:"gimpo_apt", name:"Gimpo Airport", zone:"Airport / Transit", lines:["Line 5","Line 9","AREX"], note:"Domestic & regional hub" },
-  { id:"incheon_t1", name:"Incheon Airport T1", zone:"Airport / Transit", lines:["AREX"], note:"International terminal" },
-  { id:"seongsu", name:"Seongsu", zone:"East / Campus", lines:["Line 2"], note:"Pop-ups & cafes" }
+  { id:"konkuk", name:"Konkuk Univ.", lines:["Line 2","Line 7"], note:"Campus & Kul House hub" },
+  { id:"wangsimni", name:"Wangsimni", lines:["Line 2","Line 5","Gyeongui-Jungang"], note:"East rail transfer" },
+  { id:"jamsil", name:"Jamsil", lines:["Line 2","Line 8"], note:"Lotte Tower & park" },
+  { id:"gangnam", name:"Gangnam", lines:["Line 2","Shinbundang"], note:"South business core" },
+  { id:"sinsa", name:"Sinsa", lines:["Line 3","Shinbundang"], note:"Garosu-gil corridor" },
+  { id:"express_bus", name:"Express Bus Terminal", lines:["Line 3","Line 7","Line 9"], note:"Intercity & express" },
+  { id:"yeouido", name:"Yeouido", lines:["Line 5","Line 9"], note:"Financial district" },
+  { id:"hongdae", name:"Hongik Univ.", lines:["Line 2","AREX","Gyeongui-Jungang"], note:"West hub & AREX" },
+  { id:"hapjeong", name:"Hapjeong", lines:["Line 2","Line 6"], note:"River & cafe area" },
+  { id:"sinchon", name:"Sinchon", lines:["Line 2"], note:"University strip" },
+  { id:"seoul_st", name:"Seoul Station", lines:["Line 1","Line 4","AREX"], note:"KTX & airport hub" },
+  { id:"city_hall", name:"City Hall", lines:["Line 1","Line 2"], note:"Civic transfer" },
+  { id:"myeongdong", name:"Myeongdong", lines:["Line 4"], note:"Central shopping" },
+  { id:"dongdaemun", name:"Dongdaemun DDP", lines:["Line 2","Line 4","Line 5"], note:"Design plaza" },
+  { id:"jongno3", name:"Jongno 3-ga", lines:["Line 1","Line 3","Line 5"], note:"Historic center" },
+  { id:"itaewon", name:"Itaewon", lines:["Line 6"], note:"Dining district" },
+  { id:"kondae_n", name:"Gunja", lines:["Line 5","Line 7"], note:"North of Konkuk" },
+  { id:"cheongnyangni", name:"Cheongnyangni", lines:["Line 1","Gyeongui-Jungang"], note:"Northeast terminal" },
+  { id:"samsung", name:"Samseong", lines:["Line 2"], note:"COEX center" },
+  { id:"sadang", name:"Sadang", lines:["Line 2","Line 4"], note:"South transfer" },
+  { id:"noryangjin", name:"Noryangjin", lines:["Line 1","Line 9"], note:"Market & express" },
+  { id:"gimpo_apt", name:"Gimpo Airport", lines:["Line 5","Line 9","AREX"], note:"Domestic airport" },
+  { id:"incheon_t1", name:"Incheon Airport T1", lines:["AREX"], note:"International terminal" },
+  { id:"seongsu", name:"Seongsu", lines:["Line 2"], note:"Pop-ups & studios" }
 ];
 
 const EDGES = [
@@ -36,25 +36,28 @@ const EDGES = [
 ];
 
 const MODES = {
-  subway:    { label:"Subway", adult:1550, youth:900, child:550 },
-  bus_blue:  { label:"Blue/Green Bus", adult:1500, youth:900, child:550 },
-  bus_town:  { label:"Town Bus", adult:1200, youth:600, child:400 },
-  bus_red:   { label:"Red Express", adult:3000, youth:1700, child:1500 },
-  bus_night: { label:"Night N-Bus", adult:2500, youth:1600, child:1400 },
-  taxi:      { label:"Taxi", adult:4800, youth:4800, child:4800 }
+  subway:    { label:"Subway", adult:1550, senior:0, youth:900, child:550 },
+  bus_blue:  { label:"Blue/Green Bus", adult:1500, senior:1500, youth:900, child:550 },
+  bus_town:  { label:"Town Bus", adult:1200, senior:1200, youth:600, child:400 },
+  bus_red:   { label:"Red Express", adult:3000, senior:3000, youth:1700, child:1500 },
+  bus_night: { label:"Night N-Bus", adult:2500, senior:2500, youth:1600, child:1400 },
+  taxi:      { label:"Taxi", adult:4800, senior:4800, youth:4800, child:4800 }
 };
 
-const KEY = "seoul_transit_cmd_v1";
-const SEED_TRIPS = [
-  { id:1, origin:"Konkuk Univ.", dest:"Gangnam", rider:"adult", mode:"subway", timeBand:"normal", roundTrip:true, transfer:true, hops:4, km:13, fare:3300 },
-  { id:2, origin:"Konkuk Univ.", dest:"Hongik Univ.", rider:"youth", mode:"subway", timeBand:"normal", roundTrip:false, transfer:true, hops:6, km:16, fare:950 },
-  { id:3, origin:"Gangnam", dest:"Konkuk Univ.", rider:"adult", mode:"taxi", timeBand:"late_23", roundTrip:false, transfer:false, hops:4, km:13, fare:18060 }
+const LINE_CLASS = {
+  "Line 1":"l-1","Line 2":"l-2","Line 3":"l-3","Line 4":"l-4","Line 5":"l-5","Line 6":"l-6",
+  "Line 7":"l-7","Line 8":"l-8","Line 9":"l-9","Shinbundang":"l-sb","AREX":"l-ar","Gyeongui-Jungang":"l-gj"
+};
+
+const QUICK_DESTS = ["Gangnam", "Hongik Univ.", "Seoul Station", "Myeongdong", "Jamsil", "Incheon Airport T1"];
+const KEY = "seoul_metro_board_v1";
+const SEED = [
+  { id:1, origin:"Konkuk Univ.", dest:"Gangnam", rider:"adult", mode:"subway", timeBand:"normal", roundTrip:true, transfer:true, km:13, mins:26, fare:3300 },
+  { id:2, origin:"Konkuk Univ.", dest:"Seoul Station", rider:"senior", mode:"subway", timeBand:"normal", roundTrip:false, transfer:true, km:11, mins:32, fare:0 }
 ];
 
-let trips = JSON.parse(localStorage.getItem(KEY) || "null") || structuredClone(SEED_TRIPS);
+let trips = JSON.parse(localStorage.getItem(KEY) || "null") || structuredClone(SEED);
 let undoStack = [];
-let fontScale = Number(localStorage.getItem("elder_scale") || 1);
-document.documentElement.style.setProperty("--scale", String(fontScale));
 
 function shortestPath(originName, destName) {
   const o = STATIONS.find(s => s.name === originName)?.id || "konkuk";
@@ -82,31 +85,50 @@ function shortestPath(originName, destName) {
 }
 
 function estimateTransfers(pathIds) {
-  if (pathIds.length <= 2) return 0;
+  if (pathIds.length <= 2) return { transfers: 0, points: [] };
   let transfers = 0;
+  const points = [];
   let active = STATIONS.find(s => s.id === pathIds[0])?.lines || [];
   for (let i = 1; i < pathIds.length; i++) {
-    const lines = STATIONS.find(s => s.id === pathIds[i])?.lines || [];
-    if (!lines.some(l => active.includes(l))) { transfers++; active = lines; }
+    const st = STATIONS.find(s => s.id === pathIds[i]);
+    const lines = st?.lines || [];
+    if (!lines.some(l => active.includes(l))) {
+      transfers++;
+      points.push({ station: st.name, line: lines[0] || "Transit" });
+      active = lines;
+    }
   }
-  return transfers;
+  return { transfers, points };
 }
 
-function calcTrip(origin, dest, rider, mode, timeBand, roundTrip, transfer) {
+function planRoute() {
+  const origin = document.getElementById("origin").value;
+  const dest = document.getElementById("dest").value;
+  const rider = document.getElementById("rider").value;
+  const mode = document.getElementById("mode").value;
+  const timeBand = document.getElementById("timeBand").value;
+  const roundTrip = document.getElementById("roundTrip").checked;
+  const transfer = document.getElementById("transfer").checked;
+
   const { path, km, hops } = shortestPath(origin, dest);
-  const transfers = estimateTransfers(path);
+  const { transfers, points } = estimateTransfers(path);
   const mf = MODES[mode] || MODES.subway;
+
   let oneWay = mf[rider] ?? mf.adult;
-  if (mode === "subway" && km > 10) oneWay += Math.ceil((km - 10) / 5) * 100;
-  if (mode === "taxi") {
-    oneWay += Math.max(0, Math.round((km - 1.6) * 850));
-    if (timeBand === "late_22") oneWay = Math.round(oneWay * 1.2);
-    if (timeBand === "late_23") oneWay = Math.round(oneWay * 1.4);
+  if (!(mode === "subway" && rider === "senior")) {
+    if (mode === "subway" && km > 10) oneWay += Math.ceil((km - 10) / 5) * 100;
+    if (mode === "taxi") {
+      oneWay += Math.max(0, Math.round((km - 1.6) * 850));
+      if (timeBand === "late_22") oneWay = Math.round(oneWay * 1.2);
+      if (timeBand === "late_23") oneWay = Math.round(oneWay * 1.4);
+    }
+    if (transfer && mode !== "taxi") oneWay = Math.max(0, oneWay - 150 * Math.min(transfers, 2));
   }
-  if (transfer && mode !== "taxi") oneWay = Math.max(0, oneWay - 150 * Math.min(transfers, 2));
+
   const fare = roundTrip ? oneWay * 2 : oneWay;
+  const mins = mode === "taxi" ? Math.max(6, Math.round(km * 2.2)) : Math.max(6, hops * 4 + transfers * 4);
   const names = path.map(id => STATIONS.find(s => s.id === id)?.name || id);
-  return { fare, oneWay, km, hops, transfers, names };
+  return { origin, dest, rider, mode, timeBand, roundTrip, transfer, km, hops, transfers, points, fare, mins, names };
 }
 
 function commit(pushUndo = true) {
@@ -117,213 +139,178 @@ function commit(pushUndo = true) {
 }
 
 function populateSelects() {
-  const opts = STATIONS.map(s => `<option value="${s.name}">${s.name} (${s.lines.join("/")})</option>`).join("");
-  const oSel = document.getElementById("origin");
-  const dSel = document.getElementById("dest");
-  const prevO = oSel.value || "Konkuk Univ.";
-  const prevD = dSel.value || "Gangnam";
-  oSel.innerHTML = opts; dSel.innerHTML = opts;
-  oSel.value = prevO; dSel.value = prevD;
+  const opts = STATIONS.map(s => `<option value="${s.name}">${s.name}</option>`).join("");
+  const o = document.getElementById("origin");
+  const d = document.getElementById("dest");
+  const po = o.value || "Konkuk Univ.";
+  const pd = d.value || "Gangnam";
+  o.innerHTML = opts; d.innerHTML = opts;
+  o.value = po; d.value = pd;
 }
 
-function currentRouteSummary() {
-  const origin = document.getElementById("origin").value;
-  const dest = document.getElementById("dest").value;
-  const rider = document.getElementById("rider").value;
-  const mode = document.getElementById("mode").value;
-  const timeBand = document.getElementById("timeBand").value;
-  const roundTrip = document.getElementById("roundTrip").checked;
-  const transfer = document.getElementById("transfer").checked;
-  const r = calcTrip(origin, dest, rider, mode, timeBand, roundTrip, transfer);
-  return { origin, dest, mode, roundTrip, r };
+function renderHero(p) {
+  document.getElementById("heroRoute").textContent = `${p.origin} ${p.roundTrip ? "⇄" : "→"} ${p.dest}`;
+  document.getElementById("heroFare").textContent = `₩${p.fare.toLocaleString()}`;
+  document.getElementById("heroMeta").textContent = `~${p.mins} min · ${p.transfers} transfer${p.transfers === 1 ? "" : "s"} · ~${p.km} km`;
+
+  const steps = [`Board ${MODES[p.mode].label} at ${p.origin}.`];
+  p.points.forEach(pt => steps.push(`Transfer at ${pt.station} onto ${pt.line}.`));
+  steps.push(`Arrive at ${p.dest}${p.roundTrip ? " (return trip included)" : ""}.`);
+  document.getElementById("heroSteps").innerHTML = steps.map(s => `<li>${s}</li>`).join("");
+
+  document.getElementById("quickChips").innerHTML = QUICK_DESTS.map(name =>
+    `<button class="chip" onclick="quickTo('${name}')">→ ${name}</button>`
+  ).join("");
 }
 
-function renderPreview() {
-  const { origin, dest, mode, roundTrip, r } = currentRouteSummary();
-  const isElder = document.documentElement.dataset.elder === "on";
-  document.getElementById("routePreview").innerHTML = isElder
-    ? `<b>${origin} → ${dest}</b> · <b>₩${r.fare.toLocaleString()}</b> (${MODES[mode].label}, ${r.transfers} transfer${r.transfers===1?"":"s"})<br><span class="sub">Stops: ${r.names.join(" → ")}</span>`
-    : `<b>Path (${r.hops} hops · ~${r.km} km · ${r.transfers} transfer${r.transfers===1?"":"s"}):</b> ${r.names.join(" → ")} · <b>Est. ₩${r.fare.toLocaleString()}</b>${roundTrip ? ` (₩${r.oneWay.toLocaleString()} each way)` : ""}`;
-}
-
-function renderStats() {
+function renderKpis() {
   const total = trips.reduce((s,t) => s + t.fare, 0);
-  const kmTotal = trips.reduce((s,t) => s + (t.km || 0) * (t.roundTrip ? 2 : 1), 0);
-  const avg = trips.length ? Math.round(total / trips.length) : 0;
   const days = Math.max(1, Number(document.getElementById("commuteDays").value) || 22);
-  const projMonth = Math.round((total / Math.max(1, trips.length)) * days * 2);
+  const avg = trips.length ? total / trips.length : 0;
+  const projMonth = Math.round(avg * days * 2);
   const tier = Number(document.getElementById("kpassTier").value);
   const kpassNet = Math.round(projMonth * (1 - tier));
 
-  document.getElementById("stats").innerHTML = `
-    <div class="stat"><b>₩${total.toLocaleString()}</b><span>Logged Spend</span></div>
-    <div class="stat"><b>${trips.length}</b><span>Routes Logged</span></div>
-    <div class="stat"><b>${kmTotal} km</b><span>Distance Covered</span></div>
-    <div class="stat advanced-only"><b>₩${avg.toLocaleString()}</b><span>Avg Fare / Entry</span></div>
-    <div class="stat advanced-only"><b>₩${kpassNet.toLocaleString()}</b><span>Est. K-Pass Net / Mo</span></div>
+  document.getElementById("kpiStrip").innerHTML = `
+    <div class="kpi"><span class="muted">Total Logged</span><strong>₩${total.toLocaleString()}</strong></div>
+    <div class="kpi"><span class="muted">Trips Saved</span><strong>${trips.length}</strong></div>
+    <div class="kpi"><span class="muted">Est. Monthly (K-Pass)</span><strong>₩${kpassNet.toLocaleString()}</strong></div>
+    <div class="kpi"><span class="muted">Climate Break-Even</span><strong>${total >= 62000 ? "Yes" : "₩" + (62000 - total).toLocaleString() + " left"}</strong></div>
   `;
 
   const pct = Math.min(100, (total / 62000) * 100);
-  const bar = document.getElementById("climateBar");
-  bar.style.width = pct + "%";
-  bar.style.background = total >= 62000 ? "var(--ok)" : "var(--acc)";
-  document.getElementById("climateMeta").textContent = `${pct.toFixed(0)}% of ₩62,000 pass (${total >= 62000 ? "Break-even reached" : "₩" + (62000 - total).toLocaleString() + " to break even"})`;
-  document.getElementById("kpassMeta").textContent = `Projected monthly gross: ₩${projMonth.toLocaleString()}`;
-  document.getElementById("commuteMeta").textContent = `${days * 2} estimated trips/month`;
+  document.getElementById("climatePct").textContent = `${pct.toFixed(0)}%`;
+  document.getElementById("climateBar").style.width = `${pct}%`;
+  document.getElementById("climateNote").textContent = total >= 62000 ? "30-day Climate Card is saving money." : "Add more trips to compare against ₩62,000.";
+  document.getElementById("kpassNote").textContent = `Gross est.: ₩${projMonth.toLocaleString()}/mo`;
+  document.getElementById("commuteNote").textContent = `${days * 2} trips/month estimated`;
 }
 
-function renderStations() {
+function renderStations(currentOrigin) {
   const q = document.getElementById("q").value.trim().toLowerCase();
   const line = document.getElementById("lineFilter").value;
-  const zone = document.getElementById("zoneFilter").value;
-  const origin = document.getElementById("origin").value;
   const list = STATIONS.filter(s =>
     (line === "ALL" || s.lines.includes(line)) &&
-    (zone === "ALL" || s.zone === zone) &&
-    (!q || s.name.toLowerCase().includes(q) || s.zone.toLowerCase().includes(q) || s.lines.join(" ").toLowerCase().includes(q))
+    (!q || s.name.toLowerCase().includes(q) || s.note.toLowerCase().includes(q) || s.lines.join(" ").toLowerCase().includes(q))
   );
   document.getElementById("stationCount").textContent = list.length;
   document.getElementById("stationsGrid").innerHTML = list.map(s => {
-    const est = calcTrip(origin, s.name, "adult", "subway", "normal", false, true);
-    return `<article class="card">
-      <div><strong>${s.name}</strong> <span class="sub advanced-only">· ${s.zone}</span></div>
-      <div class="sub">${s.note}</div>
-      <div><span class="pill">${s.lines.join(" · ")}</span> <span class="pill">₩${est.fare.toLocaleString()}</span></div>
-      <div class="card-actions">
-        <button class="btn ghost" onclick="setOrigin('${s.name}')">Set Start</button>
-        <button class="btn ghost" onclick="setDest('${s.name}')">Set End</button>
+    const badges = s.lines.map(l => `<span class="l-pill ${LINE_CLASS[l] || "l-2"}">${l}</span>`).join("");
+    return `<div class="st-card">
+      <strong>${s.name}</strong>
+      <div class="muted">${s.note}</div>
+      <div class="line-row">${badges}</div>
+      <div class="st-btns">
+        <button class="btn ghost" onclick="setOrigin('${s.name}')">Start</button>
+        <button class="btn ghost" onclick="setDest('${s.name}')">End</button>
       </div>
-    </article>`;
+    </div>`;
   }).join("");
+  void currentOrigin;
 }
 
 function renderTrips() {
   const fq = document.getElementById("tripSearch").value.trim().toLowerCase();
   const list = trips.filter(t => !fq || `${t.origin} ${t.dest} ${t.mode} ${t.rider}`.toLowerCase().includes(fq));
   document.getElementById("tripsList").innerHTML = list.length ? list.map(t => `
-    <div class="trip-row">
+    <div class="trip-item">
       <div>
-        <b>${t.origin} → ${t.dest}</b>
-        <span class="sub">· ${MODES[t.mode]?.label || t.mode}${t.roundTrip ? " · Round-trip" : ""}</span>
+        <strong>${t.origin} ${t.roundTrip ? "⇄" : "→"} ${t.dest}</strong>
+        <div class="muted">${MODES[t.mode]?.label || t.mode} · ${t.rider}</div>
       </div>
-      <div class="row">
-        <b>₩${Number(t.fare).toLocaleString()}</b>
-        <button class="btn ghost advanced-only" onclick="editFare(${t.id})">Edit ₩</button>
-        <button class="btn ghost" onclick="delTrip(${t.id})">✕</button>
+      <div class="actions">
+        <strong>₩${Number(t.fare).toLocaleString()}</strong>
+        <button class="btn ghost" onclick="dupTrip(${t.id})">Repeat</button>
+        <button class="btn ghost danger" onclick="delTrip(${t.id})">✕</button>
       </div>
     </div>
-  `).join("") : `<div class="sub">No matching trips.</div>`;
-}
+  `).join("") : `<div class="muted">No trips saved yet.</div>`;
 
-function renderSql() {
-  const lines = trips.slice(0, 8).map(t =>
+  const sql = trips.slice(0, 6).map(t =>
     `INSERT INTO trips (origin, destination, rider_type, mode, round_trip, km, fare_krw) VALUES ('${t.origin.replace(/'/g,"''")}', '${t.dest.replace(/'/g,"''")}', '${t.rider}', '${t.mode}', ${Boolean(t.roundTrip)}, ${Number(t.km||0)}, ${Number(t.fare||0)});`
-  );
-  document.getElementById("sqlPreview").textContent = lines.join("\n") || "-- No trips to export";
+  ).join("\n");
+  document.getElementById("sqlPreview").textContent = sql || "-- No trips";
 }
 
-function speakCurrentRoute() {
-  if (!("speechSynthesis" in window)) return;
-  const { origin, dest, mode, r } = currentRouteSummary();
-  const msg = new SpeechSynthesisUtterance(
-    `From ${origin} to ${dest} by ${MODES[mode].label}. Estimated fare ${r.fare} won, with ${r.transfers} transfers.`
-  );
-  window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(msg);
-}
-
-window.setOrigin = name => { document.getElementById("origin").value = name; renderPreview(); renderStations(); };
-window.setDest = name => { document.getElementById("dest").value = name; renderPreview(); renderStations(); };
-window.delTrip = id => { trips = trips.filter(t => t.id !== id); commit(); };
-window.editFare = id => {
+window.quickTo = name => { document.getElementById("dest").value = name; renderAll(); };
+window.setOrigin = name => { document.getElementById("origin").value = name; renderAll(); };
+window.setDest = name => { document.getElementById("dest").value = name; renderAll(); };
+window.dupTrip = id => {
   const cur = trips.find(t => t.id === id);
   if (!cur) return;
-  const val = prompt("Override fare (KRW):", cur.fare);
-  if (val === null) return;
-  const num = Math.max(0, Number(val) || 0);
-  trips = trips.map(t => t.id === id ? { ...t, fare: num } : t);
+  trips.unshift({ ...cur, id: Date.now() });
   commit();
 };
+window.delTrip = id => { trips = trips.filter(t => t.id !== id); commit(); };
 
-document.getElementById("elderBtn").addEventListener("click", () => {
-  const root = document.documentElement;
-  const next = root.dataset.elder === "on" ? "off" : "on";
-  root.dataset.elder = next;
-  if (next === "on" && fontScale < 1.35) {
-    fontScale = 1.35;
-    root.style.setProperty("--scale", String(fontScale));
-    localStorage.setItem("elder_scale", String(fontScale));
-  }
-  const btn = document.getElementById("elderBtn");
-  btn.textContent = next === "on" ? "Elder Mode: ON" : "Elder Mode: OFF";
-  btn.setAttribute("aria-pressed", String(next === "on"));
-  document.getElementById("elderBanner").hidden = next !== "on";
+document.getElementById("swapBtn").addEventListener("click", () => {
+  const o = document.getElementById("origin");
+  const d = document.getElementById("dest");
+  [o.value, d.value] = [d.value, o.value];
   renderAll();
 });
 
-document.getElementById("textUpBtn").addEventListener("click", () => {
-  fontScale = Math.min(1.75, Number((fontScale + 0.15).toFixed(2)));
-  document.documentElement.style.setProperty("--scale", String(fontScale));
-  localStorage.setItem("elder_scale", String(fontScale));
-});
-document.getElementById("textResetBtn").addEventListener("click", () => {
-  fontScale = 1.2;
-  document.documentElement.style.setProperty("--scale", String(fontScale));
-  localStorage.setItem("elder_scale", String(fontScale));
-});
-document.getElementById("quickKonkukGangnamBtn").addEventListener("click", () => {
-  document.getElementById("origin").value = "Konkuk Univ.";
-  document.getElementById("dest").value = "Gangnam";
-  renderAll(); speakCurrentRoute();
-});
-document.getElementById("quickSeoulBtn").addEventListener("click", () => {
-  document.getElementById("origin").value = "Konkuk Univ.";
-  document.getElementById("dest").value = "Seoul Station";
-  renderAll(); speakCurrentRoute();
-});
-document.getElementById("speakBtn").addEventListener("click", speakCurrentRoute);
-
 document.getElementById("addTripBtn").addEventListener("click", () => {
-  const { origin, dest, mode, roundTrip, r } = currentRouteSummary();
-  const rider = document.getElementById("rider").value;
-  const timeBand = document.getElementById("timeBand").value;
-  const transfer = document.getElementById("transfer").checked;
-  trips.unshift({ id: Date.now(), origin, dest, rider, mode, timeBand, roundTrip, transfer, hops: r.hops, km: r.km, fare: r.fare });
+  const p = planRoute();
+  trips.unshift({
+    id: Date.now(), origin: p.origin, dest: p.dest, rider: p.rider, mode: p.mode,
+    timeBand: p.timeBand, roundTrip: p.roundTrip, transfer: p.transfer, km: p.km, mins: p.mins, fare: p.fare
+  });
   commit();
-  if (document.documentElement.dataset.elder === "on") speakCurrentRoute();
 });
 
+document.getElementById("speakBtn").addEventListener("click", () => {
+  if (!("speechSynthesis" in window)) return;
+  const p = planRoute();
+  const txt = `From ${p.origin} to ${p.dest}. Fare is ${p.fare} won, about ${p.mins} minutes, with ${p.transfers} transfers.`;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(new SpeechSynthesisUtterance(txt));
+});
+
+document.getElementById("elderBtn").addEventListener("click", () => {
+  const root = document.documentElement;
+  const on = root.dataset.elder === "on";
+  root.dataset.elder = on ? "off" : "on";
+  root.style.setProperty("--scale", on ? "1" : "1.35");
+  const btn = document.getElementById("elderBtn");
+  btn.textContent = on ? "Elder View: OFF" : "Elder View: ON";
+  btn.setAttribute("aria-pressed", String(!on));
+});
+
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const r = document.documentElement;
+  r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark";
+});
 document.getElementById("undoBtn").addEventListener("click", () => {
   if (!undoStack.length) return;
   trips = JSON.parse(undoStack.pop());
   commit(false);
 });
-document.getElementById("seedPresetBtn").addEventListener("click", () => { trips = structuredClone(SEED_TRIPS); commit(); });
+document.getElementById("seedPresetBtn").addEventListener("click", () => { trips = structuredClone(SEED); commit(); });
 document.getElementById("clearBtn").addEventListener("click", () => { trips = []; commit(); });
-document.getElementById("themeBtn").addEventListener("click", () => {
-  const r = document.documentElement;
-  r.dataset.theme = r.dataset.theme === "light" ? "dark" : "light";
-});
 
-function dl(name, text, mime) {
-  const b = new Blob([text], { type: mime });
+function dl(name, content, mime) {
+  const b = new Blob([content], { type: mime });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(b); a.download = name; a.click();
 }
-document.getElementById("exportJsonBtn").addEventListener("click", () => dl("seoul-transit.json", JSON.stringify(trips, null, 2), "application/json"));
+document.getElementById("exportJsonBtn").addEventListener("click", () => dl("seoul-trips.json", JSON.stringify(trips, null, 2), "application/json"));
 document.getElementById("exportCsvBtn").addEventListener("click", () => {
-  const hdr = "id,origin,dest,rider,mode,timeBand,roundTrip,km,fare";
-  const rows = trips.map(t => [t.id, t.origin, t.dest, t.rider, t.mode, t.timeBand, t.roundTrip, t.km, t.fare].join(","));
-  dl("seoul-transit.csv", [hdr, ...rows].join("\n"), "text/csv");
+  const rows = ["id,origin,dest,rider,mode,roundTrip,km,fare", ...trips.map(t => `${t.id},${t.origin},${t.dest},${t.rider},${t.mode},${t.roundTrip},${t.km},${t.fare}`)];
+  dl("seoul-trips.csv", rows.join("\n"), "text/csv");
 });
-document.getElementById("exportSqlBtn").addEventListener("click", () => dl("trips_export.sql", document.getElementById("sqlPreview").textContent, "text/sql"));
+document.getElementById("exportSqlBtn").addEventListener("click", () => dl("trips.sql", document.getElementById("sqlPreview").textContent, "text/sql"));
 
-["origin","dest","rider","mode","timeBand","roundTrip","transfer"].forEach(id =>
-  document.getElementById(id).addEventListener("input", () => { renderPreview(); renderStations(); })
+["origin","dest","rider","mode","timeBand","roundTrip","transfer","q","lineFilter","tripSearch","commuteDays","kpassTier"].forEach(id =>
+  document.getElementById(id).addEventListener("input", renderAll)
 );
-["q","lineFilter","zoneFilter"].forEach(id => document.getElementById(id).addEventListener("input", renderStations));
-["tripSearch","commuteDays","kpassTier"].forEach(id => document.getElementById(id).addEventListener("input", renderAll));
 
-function renderAll() { renderStats(); renderPreview(); renderStations(); renderTrips(); renderSql(); }
+function renderAll() {
+  const p = planRoute();
+  renderHero(p);
+  renderKpis();
+  renderStations(p.origin);
+  renderTrips();
+}
 populateSelects();
 renderAll();
