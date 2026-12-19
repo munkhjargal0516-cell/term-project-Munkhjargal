@@ -1,0 +1,41 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\geometry{margin=1in}
+
+\title{PulseBoard Term Project Final Report}
+\author{Team term-project}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Overview}
+Topic: PulseBoard interactive workspace. Runtime: PostgreSQL 16, HTML/CSS/JavaScript.
+
+\section{Requirements and User Scenarios}
+Requirements table (5+), normal and exception scenarios, use case and sequence diagrams.
+
+\section{Database Design}
+ERD reference, \texttt{items} table constraints (PK, CHECK, NOT NULL, DEFAULT), 3NF justification.
+
+\section{Queries and Indexes}
+Feature-to-query mapping, representative SQL, \texttt{EXPLAIN} plan notes, parameterized/safe input handling.
+
+\section{Transactions and Concurrency}
+Transaction boundaries, isolation level rationale, lost-update prevention, deadlock handling, rollback behavior.
+
+\section{Test Results}
+Normal run, concurrent transactions, invalid input, and interruption/rollback results.
+
+\section{Conclusion}
+Limitations (client-side state without a live API server yet) and planned improvements.
+
+\appendix
+\section{Links}
+Repository: \url{https://github.com/munkhjargal0516-cell/term-project} \\
+Demo Video: TBD
+\end{document}
