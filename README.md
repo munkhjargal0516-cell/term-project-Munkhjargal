@@ -18,4 +18,4 @@ Note: `Public_Transportation_Cost_Optimizer.pptx` in the repo is the earlier Fla
 4. Invalid/same-station or out-of-range input validation.
 
 ## Video
-No separate video is attached — the interface is intentionally self-explanatory with preset scenarios, plain-English steps, and Elder View voice readout, so a walkthrough adds redundant overhead..
+No separate video is attached — the interface is intentionally self-explanatory with preset scenarios, plain-English steps, and Elder View voice readout, so a walkthrough adds redundant overhead.
