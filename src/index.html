@@ -3,44 +3,56 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Seoul Transit & Fare Planner</title>
+  <title>Seoul Transit Command — Multi-Line Fare & Route Engine</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div class="wrap">
     <header class="head">
       <div>
-        <h1>Seoul Transit & Fare Planner</h1>
-        <p class="sub">Stations, lines, transfers, 2026 base fares & trip cost tracker</p>
+        <h1>Seoul Transit Command</h1>
+        <p class="sub">24 stations · shortest-path & transfer router · 2026 fares · pass break-even · SQL/CSV/JSON</p>
       </div>
       <div class="row">
         <button id="themeBtn" class="btn ghost">Light / Dark</button>
-        <button id="exportJsonBtn" class="btn">Export JSON</button>
-        <button id="exportCsvBtn" class="btn">Export CSV</button>
-        <button id="clearBtn" class="btn ghost">Clear Trips</button>
+        <button id="undoBtn" class="btn ghost" disabled>Undo</button>
+        <button id="seedPresetBtn" class="btn ghost">Load Week Sample</button>
+        <button id="exportJsonBtn" class="btn">JSON</button>
+        <button id="exportCsvBtn" class="btn">CSV</button>
+        <button id="exportSqlBtn" class="btn">SQL Inserts</button>
+        <button id="clearBtn" class="btn ghost">Clear</button>
       </div>
     </header>
 
     <section class="stats" id="stats"></section>
 
-    <section class="panel calc">
-      <div class="calc-grid">
-        <select id="origin">
-          <option value="Konkuk Univ.">From: Konkuk Univ. (L2/L7)</option>
-          <option value="Gangnam">From: Gangnam (L2)</option>
-          <option value="Hongik Univ.">From: Hongik Univ. (L2)</option>
-          <option value="Seoul Station">From: Seoul Station (L1/L4)</option>
-          <option value="Myeongdong">From: Myeongdong (L4)</option>
-          <option value="Jamsil">From: Jamsil (L2/L8)</option>
+    <section class="panel pass-grid">
+      <div>
+        <div class="lbl">30-Day Climate Card (₩62k / ₩65k bike)</div>
+        <div class="meter"><div id="climateBar" class="fill"></div></div>
+        <div id="climateMeta" class="sub"></div>
+      </div>
+      <div>
+        <div class="lbl">K-Pass Refund Estimator (20% standard / 30% youth)</div>
+        <select id="kpassTier">
+          <option value="0.20">Adult Standard (20% back)</option>
+          <option value="0.30" selected>Youth 19–34 (30% back)</option>
+          <option value="0.53">Low-Income (53% back)</option>
         </select>
-        <select id="dest">
-          <option value="Gangnam">To: Gangnam (L2)</option>
-          <option value="Konkuk Univ.">To: Konkuk Univ. (L2/L7)</option>
-          <option value="Hongik Univ.">To: Hongik Univ. (L2)</option>
-          <option value="Seoul Station">To: Seoul Station (L1/L4)</option>
-          <option value="Myeongdong">To: Myeongdong (L4)</option>
-          <option value="Jamsil">To: Jamsil (L2/L8)</option>
-        </select>
+        <div id="kpassMeta" class="sub"></div>
+      </div>
+      <div>
+        <div class="lbl">Commute Days / Month</div>
+        <input id="commuteDays" type="number" min="1" max="31" value="22" />
+        <div id="commuteMeta" class="sub"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="sec-title">Route & Fare Builder</h2>
+      <div class="builder-grid">
+        <select id="origin"></select>
+        <select id="dest"></select>
         <select id="rider">
           <option value="adult">Adult (Card)</option>
           <option value="youth">Youth (Card)</option>
@@ -50,33 +62,68 @@
           <option value="subway">Subway (₩1,550 base)</option>
           <option value="bus_blue">Blue/Green Bus (₩1,500)</option>
           <option value="bus_town">Town Bus (₩1,200)</option>
-          <option value="bus_red">Red Express Bus (₩3,000)</option>
+          <option value="bus_red">Red Express (₩3,000)</option>
           <option value="bus_night">Night N-Bus (₩2,500)</option>
-          <option value="taxi">Standard Taxi (₩4,800 base)</option>
+          <option value="taxi">Taxi (₩4,800 base)</option>
         </select>
-        <label class="chk"><input id="transfer" type="checkbox" checked /> Free transfer</label>
-        <button id="addTripBtn" class="btn primary">+ Log Trip</button>
+        <select id="timeBand">
+          <option value="normal">Daytime</option>
+          <option value="late_22">Late 22:00–23:00 (+20% taxi)</option>
+          <option value="late_23">Late 23:00–02:00 (+40% taxi)</option>
+        </select>
+        <label class="chk"><input id="roundTrip" type="checkbox" /> Round-trip (×2)</label>
+        <label class="chk"><input id="transfer" type="checkbox" checked /> Transfer credit</label>
+        <button id="addTripBtn" class="btn primary">+ Log Route</button>
       </div>
+      <div id="routePreview" class="preview"></div>
     </section>
 
     <section class="panel filters">
-      <input id="q" type="search" placeholder="Filter stations or routes..." />
+      <input id="q" type="search" placeholder="Search station, district, or line..." />
       <select id="lineFilter">
         <option value="ALL">All lines</option>
+        <option value="Line 1">Line 1</option>
         <option value="Line 2">Line 2</option>
+        <option value="Line 3">Line 3</option>
         <option value="Line 4">Line 4</option>
+        <option value="Line 5">Line 5</option>
+        <option value="Line 6">Line 6</option>
         <option value="Line 7">Line 7</option>
+        <option value="Line 8">Line 8</option>
+        <option value="Line 9">Line 9</option>
+        <option value="Shinbundang">Shinbundang</option>
+        <option value="AREX">AREX</option>
+        <option value="Gyeongui-Jungang">Gyeongui-Jungang</option>
+      </select>
+      <select id="zoneFilter">
+        <option value="ALL">All zones</option>
+        <option value="East / Campus">East / Campus</option>
+        <option value="Gangnam / South">Gangnam / South</option>
+        <option value="Central / CBD">Central / CBD</option>
+        <option value="West / Hongdae">West / Hongdae</option>
+        <option value="Airport / Transit">Airport / Transit</option>
       </select>
     </section>
 
     <section class="panel">
-      <h2 class="sec-title">Stations & Reference Fares</h2>
+      <div class="sec-head">
+        <h2 class="sec-title">Network Stations (<span id="stationCount">0</span>)</h2>
+        <span class="sub">Click "Set Origin" or "Set Dest" to plan from any node</span>
+      </div>
       <div id="stationsGrid" class="grid"></div>
     </section>
 
     <section class="panel">
-      <h2 class="sec-title">Logged Trips</h2>
+      <div class="sec-head">
+        <h2 class="sec-title">Logged Trips & Cost Ledger</h2>
+        <input id="tripSearch" type="search" placeholder="Filter logged trips..." />
+      </div>
       <div id="tripsList" class="trips"></div>
+    </section>
+
+    <section class="panel">
+      <h2 class="sec-title">PostgreSQL Export Preview</h2>
+      <pre id="sqlPreview" class="sql-box"></pre>
     </section>
   </div>
   <script src="./app.js"></script>
